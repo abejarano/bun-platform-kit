@@ -11,7 +11,7 @@
     "resolveJsonModule": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
-    "types": ["bun-types"]
+    "types": ["bun"]
   },
   "include": ["src"],
   "exclude": ["dist", "node_modules", "tests"]

@@ -2,10 +2,10 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "rootDir": "..",
-    "types": ["bun-types"],
+    "types": ["bun"],
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true
   },
-  "include": ["../src", "."],
+  "include": ["../src", "../scripts", "."],
   "exclude": ["../dist", "../node_modules"]
 }

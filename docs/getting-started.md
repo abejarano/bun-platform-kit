@@ -2,6 +2,12 @@
 
 Start with the standard preset for a dev-friendly setup, then swap or extend modules as you grow. The goal is quick onboarding with enterprise-grade defaults.
 
+## Requirements
+
+- Bun 1.5.0 or newer.
+- Import from the package root (`bun-platform-kit`); deep `dist/*` subpath imports are not exported.
+- `experimentalDecorators: true` and `emitDecoratorMetadata: true` in your `tsconfig.json` when using decorated controllers (legacy decorators; `reflect-metadata` is imported by the package entry point).
+
 ## Quick Start
 
 ### Basic Server Setup
