@@ -23,6 +23,10 @@ A TypeScript framework for Bun, dev-friendly and enterprise-ready. Organize APIs
 
 ## Installation
 
+Requires **Bun 1.5.0 or newer**.
+
+Import from the package root only; deep imports such as `bun-platform-kit/dist/...` are intentionally not exported.
+
 ```bash
 bun add bun-platform-kit
 ```
@@ -37,6 +41,7 @@ bun add bun-platform-kit
 - [Testing Helpers](docs/testing.md)
 - [API Reference](docs/api-reference.md)
 - [Examples](docs/examples.md)
+- [Bun 1.5 Toolchain](docs/toolchain.md)
 
 ## File uploads
 
@@ -76,6 +81,23 @@ const server = new BunKitServer(3000, { adapter });
 ```
 
 The adapter does not depend on Socket.IO; consumers can plug in any Bun-compatible WebSocket engine.
+
+## Development
+
+Development uses Bun 1.5's native toolchain; `typescript` and `prettier` are not required.
+
+```bash
+bun install --frozen-lockfile
+bun run typecheck    # bun check for source and tests
+bun run build        # native CJS bundle + .d.ts declarations in dist/
+bun run test
+bun run format       # bun fmt
+bun run format:check # bun fmt --check
+bun run test:package # pack and validate an isolated consumer install
+bun run test:aot     # reproducible experimental AOT compile + HTTP smoke test (not CI)
+```
+
+Legacy decorators remain supported through `experimentalDecorators`, `emitDecoratorMetadata`, and `reflect-metadata`. See [Bun 1.5 Toolchain](docs/toolchain.md) for build, formatter, decorator, and experimental AOT notes.
 
 ## Contributing
 

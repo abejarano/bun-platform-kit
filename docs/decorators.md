@@ -157,7 +157,7 @@ Key takeaways from the example:
 
 ## 5. Considerations
 
-- Ensure `experimentalDecorators` and `emitDecoratorMetadata` are enabled in your `tsconfig.json`; `reflect-metadata` is imported once for you in `src/index.ts`.
+- Ensure `experimentalDecorators` and `emitDecoratorMetadata` are enabled in your `tsconfig.json`; the framework uses legacy decorators and `reflect-metadata`, which is imported once by the package entry point.
 - Controllers are instantiated once per class, so keep them stateless or manage internal state carefully.
 - Values injected via `@Body`, `@Query`, `@Param`, and `@Headers` reflect the current `req` state; any middleware mutations run before decorators resolve.
 - When you inject `@Res()` or `@Next()`, you are responsible for completing the response or calling `next()`.
